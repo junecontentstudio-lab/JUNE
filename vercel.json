@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/white-shop", "destination": "/questionnaire-white-shop/index.html" }
+  ]
+}
