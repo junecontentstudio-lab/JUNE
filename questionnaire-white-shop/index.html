@@ -162,7 +162,8 @@ const QUESTIONS = [
   { id:"valoriser", type:"long", label:"Que souhaitez-vous mettre en valeur pendant le shooting ?", hint:"Les espaces, l'ambiance, l'équipe, les produits, les prestations…", placeholder:"Votre réponse" },
   { id:"usages", type:"multi", label:"Où souhaitez-vous utiliser les contenus ?", hint:"Plusieurs choix possibles.",
     options:["Réseaux sociaux","Site internet / plateformes de réservation","Publicités sponsorisées","Supports imprimés",{label:"Autre", other:true, placeholder:"Précisez"}] },
-  { id:"dates", type:"long", label:"Avez-vous une date souhaitée pour le shooting et une échéance pour recevoir les contenus ?", placeholder:"Votre réponse" }
+  { id:"dates", type:"long", label:"Avez-vous une date souhaitée pour le shooting et une échéance pour recevoir les contenus ?", placeholder:"Votre réponse" },
+  { id:"infos", type:"long", label:"Des informations importantes à savoir ?", hint:"Horaires, accès, contraintes, envies particulières… (facultatif)", placeholder:"Votre réponse" }
 ];
 
 /* ========================================================== */
@@ -279,18 +280,32 @@ async function next(){
   if (e){ errEl.textContent=e; const f=$("#stage .screen.on .field"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
   const n=nextVisible(idx); if (n<N) return go(n);
   busy=true; app.classList.add("sending"); const btn=$("#stage .screen.on [data-go]"); btn.firstChild.textContent="Envoi… ";
-  try { await send(); go(N); } catch(err){ errEl.textContent="L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; btn.firstChild.textContent="Réessayer "; }
+  try { await send(); go(N); } catch(err){ errEl.textContent="L'envoi n'a pas fonctionné"+(err&&err.message?" : "+err.message:". Vérifiez votre connexion et réessayez."); btn.firstChild.textContent="Réessayer "; }
   busy=false; app.classList.remove("sending");
 }
 async function send(){
-  const payload={ _subject:SUBJECT, _template:"table", _captcha:"false" };
-  visible().forEach((i,k)=>{ const q=QUESTIONS[i]; payload[`${k+1}. ${q.label}`]=value(q)||"—"; });
-  const r=await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL)}`,{ method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(payload) });
-  if (!r.ok) throw new Error(r.status);
-  const j=await r.json().catch(()=>({})); if (j.success===false||j.success==="false") throw new Error(j.message||"refus");
+  const fields={ _subject:SUBJECT, _template:"table", _captcha:"false" };
+  visible().forEach((i,k)=>{ const q=QUESTIONS[i]; fields[`${k+1}. ${q.label}`]=value(q)||"—"; });
+  let j=null;
+  try {   // 1) envoi direct (sans rechargement), limité à 15 secondes
+    const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL}`,{ method:"POST", headers:{"Accept":"application/json"}, body:new URLSearchParams(fields), signal:ctl.signal });
+    clearTimeout(t); j=await r.json().catch(()=>null);
+  } catch(e){ j=null; }
+  if (j && (j.success===true||j.success==="true")) return;
+  if (j && j.message) throw new Error(j.message);          // ex. : formulaire pas encore activé
+  return postForm(fields);                                  // 2) méthode de secours : formulaire classique
+}
+function postForm(fields){
+  return new Promise(res=>{
+    const name="fs"+Date.now(), fr=document.createElement("iframe"); fr.name=name; fr.style.display="none"; document.body.appendChild(fr);
+    const f=document.createElement("form"); f.method="POST"; f.action=`https://formsubmit.co/${EMAIL}`; f.target=name; f.style.display="none";
+    Object.entries(fields).forEach(([k,v])=>{ const i=document.createElement("input"); i.type="hidden"; i.name=k; i.value=v; f.appendChild(i); });
+    document.body.appendChild(f); fr.addEventListener("load",()=>res()); setTimeout(res,6000); f.submit();
+  });
 }
 backBtn.addEventListener("click",()=>{ const p=prevVisible(idx); if (p>=0) go(p); });
-addEventListener("keydown",e=>{ const q=QUESTIONS[idx]; if (e.key==="Enter"&&!(e.shiftKey&&q&&q.type==="long")){ e.preventDefault(); next(); } });
+addEventListener("keydown",e=>{ if (e.key!=="Enter"||e.target.tagName==="TEXTAREA") return; e.preventDefault(); next(); });
 go(-1);
 </script>
 </body>
