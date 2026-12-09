@@ -150,14 +150,16 @@ const SUBJECT = "Questionnaire White Shop · Projet photo & vidéo";
 const PHOTOS = a => ["Des photos uniquement","Des photos et des vidéos"].includes(a.contenus);
 const VIDEOS = a => ["Des vidéos uniquement","Des photos et des vidéos"].includes(a.contenus);
 
+const PAS_VIDEO = "Je n'ai pas besoin de vidéos montées";
+
 const QUESTIONS = [
   { id:"contenus", type:"choice", label:"Quels contenus souhaitez-vous ?", required:true,
     options:["Des photos uniquement","Des vidéos uniquement","Des photos et des vidéos","Je ne sais pas encore, j'aimerais être conseillé"] },
   { id:"photos", type:"choice", label:"Combien de photos retouchées aimeriez-vous recevoir ?", showIf:PHOTOS,
     options:["10 photos","20 photos","30 photos","50 photos ou plus",{label:"Autre quantité", other:true, placeholder:"Combien ?"},"À définir ensemble"] },
   { id:"videos", type:"choice", label:"Combien de vidéos montées aimeriez-vous recevoir ?", showIf:VIDEOS,
-    options:["1 vidéo","2 vidéos","4 vidéos","6 vidéos ou plus",{label:"Autre quantité", other:true, placeholder:"Combien ?"},"À définir ensemble"] },
-  { id:"type_videos", type:"multi", label:"Quel type de vidéos imaginez-vous ?", hint:"Plusieurs choix possibles.", showIf:VIDEOS,
+    options:["1 vidéo","2 vidéos","4 vidéos","6 vidéos ou plus",{label:"Autre quantité", other:true, placeholder:"Combien ?"},"À définir ensemble",PAS_VIDEO] },
+  { id:"type_videos", type:"multi", label:"Quel type de vidéos imaginez-vous ?", hint:"Plusieurs choix possibles.", showIf:a => VIDEOS(a) && a.videos!==PAS_VIDEO,
     options:["Des vidéos courtes pour les réseaux sociaux / Reels","Une vidéo de présentation de l'établissement","Des vidéos pour mettre en avant une prestation ou une offre","Je vous laisse me conseiller"] },
   { id:"valoriser", type:"long", label:"Que souhaitez-vous mettre en valeur pendant le shooting ?", hint:"Les espaces, l'ambiance, l'équipe, les produits, les prestations…", placeholder:"Votre réponse" },
   { id:"usages", type:"multi", label:"Où souhaitez-vous utiliser les contenus ?", hint:"Plusieurs choix possibles.",
