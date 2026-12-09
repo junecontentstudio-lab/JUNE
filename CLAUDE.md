@@ -247,3 +247,4 @@ Fichiers liés :
 | 25/10/2026 | Création de l'agent `idees-contenu` (recherche d'idées d'après les concurrents), du lancement de conversation dédiée et du script d'ajout d'idées dans Supabase. |
 | 25/10/2026 | Prochain chantier décidé : montage de réels avec HyperFrames à partir de mes rushs (tâche 9). Faisabilité testée. |
 | 29/10/2026 | Premier carrousel « studio sur place » (7 slides, scripts dans `post-studio/`) publié sur @junecontentstudio via Zernio (API `api.zernio.com`, compte Instagram connecté). Images avec photo de June gardées hors du dépôt (`post-studio/prive/`). |
+| 09/12/2026 | Questionnaire interactif « Votre projet photo & vidéo » pour le White Shop (`questionnaire-white-shop/`), en ligne sur Vercel : june-six-sandy.vercel.app/white-shop. Réponses reçues par mail via FormSubmit (test OK). |
