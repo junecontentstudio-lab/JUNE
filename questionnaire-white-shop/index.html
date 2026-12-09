@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>White Shop × June Content Studio · Questionnaire</title>
+<meta name="description" content="Questionnaire préparé par June Content Studio pour le White Shop, Alpe d'Huez.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   RÉGLAGES (seule partie à modifier, avec QUESTIONS plus bas)
+   ========================================================== */
+:root{
+  --ink:#0b0b0b;      /* noir White Shop */
+  --paper:#ffffff;    /* blanc White Shop */
+  --mute:#8c8c8c;
+  --line:#e4e4e4;
+  --soft:#f4f4f2;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Archivo',system-ui,sans-serif;
+  --june:'Cormorant Garamond',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* grain léger, façon papier imprimé */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.app{position:relative;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;transition:background .7s var(--ease),color .7s var(--ease)}
+.app.dark{background:var(--ink);color:var(--paper)}
+
+/* ---------- En-tête : logo June ---------- */
+.top{display:flex;flex-direction:column;align-items:center;padding:22px 20px 0;gap:12px}
+.june{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit;line-height:1}
+.june b{font:italic 600 34px/0.9 var(--june);letter-spacing:.01em}
+.june small{font:500 8.5px/1 var(--mono);letter-spacing:.42em;text-transform:uppercase;margin-top:6px;padding-left:.42em;opacity:.75}
+.for{display:flex;align-items:center;gap:12px;font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.for i{display:block;width:28px;height:1px;background:currentColor;opacity:.5}
+.for strong{color:var(--ink);font-weight:500}
+.dark .for strong{color:var(--paper)}
+
+/* ---------- Scène ---------- */
+.stage{position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 max(24px,calc((100vw - 760px)/2));
+  opacity:0;transform:translateY(40px);pointer-events:none;transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.screen.on{opacity:1;transform:none;pointer-events:auto}
+.screen.out{opacity:0;transform:translateY(-40px)}
+.screen-inner{max-height:100%;overflow-y:auto;padding:20px 0 28px;scrollbar-width:none}
+.screen-inner::-webkit-scrollbar{display:none}
+
+/* ---------- Intro ---------- */
+.mark{width:66px;height:66px;margin-bottom:28px}
+.kicker{font:400 11px/1.6 var(--mono);letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.big{font-family:var(--sans);font-weight:900;font-style:italic;font-variation-settings:"wdth" 68;text-transform:uppercase;
+  font-size:clamp(50px,min(13vw,10.5vh),116px);line-height:.86;letter-spacing:-.01em;margin:18px 0 22px}
+.big .out{display:inline-block;background:var(--paper);color:var(--ink);padding:.02em .14em .04em .1em;margin-left:-.04em;transform:rotate(-2deg);border-radius:2px}
+.lede{font-size:17px;line-height:1.55;max-width:470px;font-weight:350;opacity:.85}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 34px;font:400 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+
+/* ---------- Questions ---------- */
+.qnum{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;margin-bottom:20px}
+.qnum .tag{border:1px solid currentColor;padding:6px 8px 5px;border-radius:2px}
+.qnum .alt{color:var(--mute)}
+.qtitle{font-weight:800;font-style:italic;font-variation-settings:"wdth" 72;text-transform:uppercase;font-size:clamp(32px,6.6vw,60px);line-height:.95;letter-spacing:-.005em;max-width:15em}
+.qhint{margin-top:14px;font-size:15px;line-height:1.5;color:var(--mute);max-width:520px}
+.field{margin-top:34px}
+
+.inp{width:100%;background:none;border:0;border-bottom:1.5px solid var(--ink);padding:10px 0 12px;font-size:clamp(22px,4.4vw,32px);font-weight:400;outline:none;border-radius:0;transition:border-color .3s}
+.inp::placeholder{color:#c4c4c4}
+textarea.inp{resize:none;min-height:3.2em;line-height:1.3}
+.inp:focus{border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
+
+/* choix : étiquettes de vêtement */
+.opts{display:grid;gap:10px;max-width:560px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;padding:14px 18px 14px 14px;cursor:pointer;font-size:17px;font-weight:450;
+  transition:background .25s,color .25s,transform .25s var(--ease)}
+@media (hover:hover){.opt:hover{transform:translateX(4px)}}
+.opt kbd{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:2px;font:500 11px/1 var(--mono)}
+.opt::after{content:"";margin-left:auto;width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.opt[aria-pressed="true"]::after{background:var(--paper)}
+.opts.multi .opt::after{border-radius:1px}
+.opts.cols{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:none}
+
+/* échelle */
+.scale{display:grid;grid-template-columns:repeat(var(--n),1fr);border:1.5px solid var(--ink);border-radius:3px;max-width:560px;overflow:hidden}
+.scale button{background:none;border:0;border-left:1.5px solid var(--ink);padding:18px 0;font-weight:800;font-style:italic;font-variation-settings:"wdth" 75;font-size:26px;cursor:pointer;transition:background .2s,color .2s}
+.scale button:first-child{border-left:0}
+@media (hover:hover){.scale button:hover{background:var(--soft)}}
+.scale button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.scale-l{display:flex;justify-content:space-between;max-width:560px;margin-top:10px;font:400 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+
+/* actions */
+.actions{display:flex;align-items:center;gap:18px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:15px 22px 15px 26px;cursor:pointer;
+  font-weight:700;font-style:italic;font-variation-settings:"wdth" 85;text-transform:uppercase;letter-spacing:.04em;font-size:15px;transition:transform .25s var(--ease),opacity .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.25;transform:none;cursor:not-allowed}
+.btn svg{width:18px;height:18px}
+.dark .btn{background:var(--paper);color:var(--ink)}
+.enter{font:400 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.enter kbd{font:inherit;border:1px solid var(--line);padding:4px 6px;border-radius:2px;margin-right:4px}
+.err{min-height:18px;margin-top:14px;font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* ---------- Pied : la crête de l'Alpe d'Huez ---------- */
+.foot{position:relative;padding:0 0 max(14px,env(safe-area-inset-bottom))}
+.ridge{display:block;width:100%;height:clamp(56px,11vh,96px)}
+.ridge .base{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:3 5}
+.ridge .done{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;transition:stroke-dashoffset 1.1s var(--ease)}
+.ridge .fill{fill:var(--ink);opacity:.045}
+.dark .ridge .base{stroke:#333}.dark .ridge .done{stroke:var(--paper)}.dark .ridge .fill{fill:var(--paper)}
+.flag{transition:transform 1.1s var(--ease)}
+.flag line{stroke:var(--ink);stroke-width:1.4}.flag path{fill:var(--ink)}
+.dark .flag line{stroke:var(--paper)}.dark .flag path{fill:var(--paper)}
+.alt-row{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 0;font:400 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.alt-row b{font-weight:500;color:var(--ink)}
+.dark .alt-row b{color:var(--paper)}
+.back{background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;padding:6px 0;transition:opacity .3s}
+.back[hidden]{display:block;visibility:hidden}
+
+/* ---------- Fin ---------- */
+.hangtag{position:relative;width:min(300px,78vw);margin:6px 0 30px;border:1.5px solid currentColor;border-radius:6px;padding:26px 22px 22px;transform:rotate(-2.5deg)}
+.hangtag::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:1.5px solid currentColor}
+.hangtag .r{display:flex;justify-content:space-between;font:400 10px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px dashed rgba(255,255,255,.25)}
+.hangtag .r:last-child{border:0}
+.hangtag .t{text-align:center;font-weight:900;font-style:italic;font-variation-settings:"wdth" 68;font-size:30px;text-transform:uppercase;margin:16px 0 12px}
+.sign{font:italic 500 22px/1.3 var(--june);opacity:.9;margin-top:18px}
+
+.sending .btn{pointer-events:none;opacity:.5}
+.hp{position:absolute;left:-9999px}
+
+@media (max-width:560px){
+  .top{padding-top:16px;gap:9px}.june b{font-size:28px}
+  .for{font-size:9px;letter-spacing:.16em}.for i{width:16px}
+  .field{margin-top:26px}.opt{font-size:16px;padding:12px 14px 12px 12px}
+  .enter{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app dark" id="app">
+
+  <!-- Logo June Content Studio -->
+  <header class="top">
+    <a class="june" href="#" aria-label="June Content Studio"><b>June</b><small>Content Studio</small></a>
+    <div class="for"><i></i><span>Préparé pour <strong>White Shop</strong></span><i></i></div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <footer class="foot">
+    <svg class="ridge" id="ridge" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="fill" id="rFill"/>
+      <path class="base" id="rBase"/>
+      <path class="done" id="rDone"/>
+    </svg>
+    <svg id="flagLayer" style="position:absolute;left:0;top:0;width:100%;height:clamp(56px,11vh,96px);overflow:visible;pointer-events:none" aria-hidden="true">
+      <g class="flag" id="flag"><line x1="0" y1="0" x2="0" y2="-16"/><path d="M0-16 L10-12.5 L0-9 Z"/></g>
+    </svg>
+    <div class="alt-row">
+      <button class="back" id="back" hidden>← Retour</button>
+      <span>Alt. <b id="alt">1 860</b> m</span>
+      <span id="step">Départ</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================
+   1) TON ADRESSE MAIL : les réponses arrivent ici.
+      Au tout premier envoi, FormSubmit t'envoie un mail
+      « Activate form » : clique dessus une fois, c'est tout.
+   ========================================================== */
+const EMAIL = "junecontentstudio@gmail.com";
+const SUBJECT = "Questionnaire White Shop";
+
+/* ==========================================================
+   2) LES QUESTIONS (provisoires, à remplacer).
+   Types possibles :
+     text   : réponse courte          long  : réponse longue
+     email  : adresse mail            tel   : téléphone
+     choice : un seul choix           multi : plusieurs choix
+     scale  : note de 1 à N
+   required:true = obligatoire.  hint = petite phrase sous la question.
+   ========================================================== */
+const QUESTIONS = [
+  { id:"prenom", type:"text", label:"Pour commencer, on vous appelle comment ?", placeholder:"Votre prénom", required:true },
+  { id:"role", type:"choice", label:"Votre rôle au White Shop ?", options:["Gérant·e","Vendeur·se","Responsable com'","Autre"] },
+  { id:"marques", type:"multi", label:"Les marques à mettre en vitrine cet hiver ?", hint:"Plusieurs choix possibles.", cols:true,
+    options:["American Vintage","Bellerose","Carhartt","Gertrude","Lacoste","Patagonia","Blundstone","Clarks","The Mercer"] },
+  { id:"insta", type:"scale", label:"Votre Instagram aujourd'hui, vous le notez comment ?", min:1, max:5, minLabel:"On n'y touche pas", maxLabel:"On en est fiers" },
+  { id:"envie", type:"long", label:"Qu'est-ce qu'un client doit ressentir en passant la porte ?", placeholder:"Quelques mots suffisent…" },
+  { id:"email", type:"email", label:"Où peut-on vous recontacter ?", placeholder:"vous@whiteshop.fr", required:true }
+];
+
+/* ==========================================================
+   Ne rien modifier en dessous (sauf envie).
+   ========================================================== */
+const ALT0 = 1860, ALT1 = 3330; // de la station au Pic Blanc
+const $ = s => document.querySelector(s);
+const app = $("#app"), stage = $("#stage"), altEl = $("#alt"), stepEl = $("#step"), backBtn = $("#back");
+const answers = {};
+let idx = -1, busy = false;
+const N = QUESTIONS.length;
+const pad = n => String(n).padStart(2,"0");
+const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g," ");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const altAt = i => Math.round(ALT0 + (ALT1-ALT0) * Math.max(0,i)/N);
+
+/* --- la crête (montagne en dents de scie, sommet = Pic Blanc) --- */
+const pts = (() => {
+  let seed = 7; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+  const p = []; const steps = 34;
+  for (let k=0;k<=steps;k++){
+    const x = k/steps*1000, t = k/steps;
+    const peak = t<.86 ? 18 + 64*Math.pow(t/.86,1.25) : 82 - (t-.86)/.14*40;
+    const jag = (k%2 ? -1 : 1) * (4 + rnd()*9) * (t<.86?1:.6);
+    p.push([x, 100 - Math.max(6, Math.min(94, peak + (k===Math.round(.86*steps)?10:jag)))]);
+  }
+  return p;
+})();
+const d = "M" + pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");
+$("#rBase").setAttribute("d", d);
+$("#rDone").setAttribute("d", d);
+$("#rFill").setAttribute("d", d + " L1000 100 L0 100 Z");
+const rDone = $("#rDone"), LEN = rDone.getTotalLength();
+rDone.style.strokeDasharray = LEN; rDone.style.strokeDashoffset = LEN;
+const summitX = pts[Math.round(.86*(pts.length-1))][0];
+
+function setProgress(i){
+  const t = Math.max(0, Math.min(1, i/N));
+  const target = summitX * t;               // distance horizontale atteinte
+  let lo=0, hi=LEN;                          // longueur du tracé correspondante
+  for (let k=0;k<22;k++){ const m=(lo+hi)/2; rDone.getPointAtLength(m).x < target ? lo=m : hi=m; }
+  rDone.style.strokeDashoffset = LEN - lo;
+  const pt = rDone.getPointAtLength(lo), svg = $("#ridge").getBoundingClientRect();
+  $("#flag").style.transform = `translate(${pt.x/1000*svg.width}px, ${pt.y/100*svg.height}px)`;
+  altEl.textContent = fmt(altAt(i));
+}
+addEventListener("resize", () => setProgress(Math.max(0,idx)));
+
+/* --- écrans --- */
+const MOUNTAIN = `<svg class="mark" viewBox="0 0 66 66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 58 L22 18 L29 32 L37 8 L62 58 Z"/><path d="M14 40 L18 44 L23 38 L28 45 L33 36 L39 45 L45 38 L50 43" stroke-width="1.6"/></svg>`;
+
+function intro(){
+  return `<div class="screen-inner">
+    ${MOUNTAIN}
+    <div class="kicker">Questionnaire · Hiver 26/27</div>
+    <h1 class="big">Parlez-nous<br>de votre <span class="out">shop</span></h1>
+    <p class="lede">Quelques questions pour comprendre le White Shop, ses marques et l'ambiance que vous voulez transmettre. Ça prend environ 3 minutes.</p>
+    <div class="meta"><span>${N} questions</span><span>Alpe d'Huez · ${fmt(ALT0)} m</span><span>Objectif : Pic Blanc</span></div>
+    <div class="actions"><button class="btn" data-go>Commencer ${ARROW}</button><span class="enter"><kbd>Entrée ↵</kbd></span></div>
+  </div>`;
+}
+const ARROW = `<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h12M10 4l5 5-5 5"/></svg>`;
+const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function question(q,i){
+  const v = answers[q.id];
+  let field = "";
+  if (["text","email","tel"].includes(q.type)){
+    field = `<input class="inp" id="in" type="${q.type==="text"?"text":q.type}" ${q.type==="email"?'inputmode="email" autocomplete="email"':""} placeholder="${esc(q.placeholder||"Votre réponse")}" value="${esc(v||"")}">`;
+  } else if (q.type==="long"){
+    field = `<textarea class="inp" id="in" rows="2" placeholder="${esc(q.placeholder||"Votre réponse")}">${esc(v||"")}</textarea>`;
+  } else if (q.type==="choice" || q.type==="multi"){
+    const sel = q.type==="multi" ? (v||[]) : [v];
+    field = `<div class="opts ${q.type==="multi"?"multi":""} ${q.cols?"cols":""}">${q.options.map((o,k)=>
+      `<button class="opt" data-opt="${esc(o)}" aria-pressed="${sel.includes(o)}"><kbd>${L[k]}</kbd>${esc(o)}</button>`).join("")}</div>`;
+  } else if (q.type==="scale"){
+    const n = (q.max||5)-(q.min||1)+1;
+    field = `<div class="scale" style="--n:${n}">${Array.from({length:n},(_,k)=>{const x=(q.min||1)+k;return `<button data-opt="${x}" aria-pressed="${v==x}">${x}</button>`}).join("")}</div>
+      <div class="scale-l"><span>${esc(q.minLabel||"")}</span><span>${esc(q.maxLabel||"")}</span></div>`;
+  }
+  const last = i===N-1;
+  return `<div class="screen-inner">
+    <div class="qnum"><span class="tag">Q.${pad(i+1)}</span><span class="alt">/ ${pad(N)} · ${fmt(altAt(i))} m</span></div>
+    <h2 class="qtitle">${esc(q.label)}${q.required?"":""}</h2>
+    ${q.hint?`<p class="qhint">${esc(q.hint)}</p>`:""}
+    <div class="field">${field}</div>
+    <div class="err" id="err"></div>
+    <div class="actions"><button class="btn" data-go>${last?"Envoyer":"Continuer"} ${ARROW}</button>
+      <span class="enter"><kbd>Entrée ↵</kbd>${q.type==="long"?" · Maj+Entrée = retour ligne":""}</span></div>
+  </div>`;
+}
+
+function done(){
+  const name = answers.prenom ? `Merci ${esc(answers.prenom)}.` : "Merci.";
+  const d = new Date().toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"2-digit"});
+  return `<div class="screen-inner">
+    <div class="kicker">Pic Blanc · ${fmt(ALT1)} m · Sommet atteint</div>
+    <h1 class="big">${name}</h1>
+    <div class="hangtag">
+      <div class="t">White × June</div>
+      <div class="r"><span>Réponses</span><span>${Object.keys(answers).length} / ${N}</span></div>
+      <div class="r"><span>Date</span><span>${d}</span></div>
+      <div class="r"><span>Lieu</span><span>Alpe d'Huez</span></div>
+      <div class="r"><span>Statut</span><span>Bien reçu ✓</span></div>
+    </div>
+    <p class="lede">Vos réponses sont arrivées. Je reviens vers vous très vite avec des idées pour le shop.</p>
+    <p class="sign">June</p>
+  </div>`;
+}
+
+function show(html, dark){
+  const old = stage.querySelector(".screen.on");
+  if (old){ old.classList.remove("on"); old.classList.add("out"); setTimeout(()=>old.remove(), 700); }
+  const s = document.createElement("section");
+  s.className = "screen"; s.innerHTML = html; stage.appendChild(s);
+  app.classList.toggle("dark", !!dark);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ s.classList.add("on");
+    const f = s.querySelector("#in"); if (f && matchMedia("(hover:hover)").matches) f.focus({preventScroll:true}); }));
+  bind(s);
+}
+
+function go(i){
+  idx = i;
+  backBtn.hidden = i<=0 || i>=N;
+  if (i<0){ show(intro(), true); stepEl.textContent="Départ"; }
+  else if (i>=N){ show(done(), true); stepEl.textContent="Sommet"; }
+  else { show(question(QUESTIONS[i], i), false); stepEl.textContent = `${pad(i+1)} / ${pad(N)}`; }
+  setProgress(Math.max(0, Math.min(i, N)));
+}
+
+function bind(s){
+  s.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click", next));
+  const q = QUESTIONS[idx]; if (!q) return;
+  const inp = s.querySelector("#in");
+  if (inp){
+    inp.addEventListener("input", ()=>{ answers[q.id] = inp.value; if (inp.tagName==="TEXTAREA"){ inp.style.height="auto"; inp.style.height=inp.scrollHeight+"px"; }});
+  }
+  s.querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click", ()=>pick(q, b.dataset.opt, s)));
+}
+
+function pick(q, val, s){
+  if (q.type==="multi"){
+    const a = new Set(answers[q.id]||[]); a.has(val)?a.delete(val):a.add(val); answers[q.id]=[...a];
+    s.querySelectorAll("[data-opt]").forEach(b=>b.setAttribute("aria-pressed", answers[q.id].includes(b.dataset.opt)));
+  } else {
+    answers[q.id] = q.type==="scale" ? Number(val) : val;
+    s.querySelectorAll("[data-opt]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.opt==String(val)));
+    setTimeout(()=>{ if (QUESTIONS[idx]===q) next(); }, 380);   // un seul choix : on avance tout seul
+  }
+}
+
+function valid(q){
+  const v = answers[q.id];
+  const empty = v==null || (Array.isArray(v)?!v.length:String(v).trim()==="");
+  if (q.required && empty) return "Cette réponse nous aide vraiment, juste un mot ?";
+  if (q.type==="email" && !empty && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim())) return "Cette adresse mail semble incomplète.";
+  return "";
+}
+
+async function next(){
+  if (busy) return;
+  if (idx<0) return go(0);
+  if (idx>=N) return;
+  const q = QUESTIONS[idx], e = valid(q), errEl = $("#stage .screen.on #err");
+  if (e){ errEl.textContent = e; const f=$("#stage .screen.on .field"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
+  if (idx<N-1) return go(idx+1);
+  busy = true; app.classList.add("sending");
+  const btn = $("#stage .screen.on [data-go]"); btn.firstChild.textContent = "Envoi… ";
+  try { await send(); go(N); }
+  catch(err){ errEl.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; btn.firstChild.textContent = "Réessayer "; }
+  busy = false; app.classList.remove("sending");
+}
+
+async function send(){
+  const payload = { _subject: `${SUBJECT} · ${answers.prenom||"sans prénom"}`, _template:"table", _captcha:"false" };
+  if (answers.email) payload._replyto = answers.email;
+  QUESTIONS.forEach((q,i)=>{ const v=answers[q.id];
+    payload[`${pad(i+1)}. ${q.label}`] = v==null||v==="" ? "—" : Array.isArray(v) ? (v.join(", ")||"—") : String(v); });
+  const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(EMAIL)}`, {
+    method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(payload) });
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json().catch(()=>({}));
+  if (j.success===false || j.success==="false") throw new Error(j.message||"refus");
+}
+
+backBtn.addEventListener("click", ()=> idx>0 && go(idx-1));
+addEventListener("keydown", e=>{
+  const q = QUESTIONS[idx];
+  if (e.key==="Enter" && !(e.shiftKey && q && q.type==="long")){ e.preventDefault(); return next(); }
+  if (q && (q.type==="choice"||q.type==="multi"||q.type==="scale") && !e.metaKey && !e.ctrlKey){
+    const s = stage.querySelector(".screen.on"); const btns=[...s.querySelectorAll("[data-opt]")];
+    const k = q.type==="scale" ? btns.findIndex(b=>b.dataset.opt===e.key) : L.indexOf(e.key.toUpperCase());
+    if (k>=0 && btns[k]) pick(q, btns[k].dataset.opt, s);
+  }
+});
+
+go(-1);
+</script>
+</body>
+</html>
