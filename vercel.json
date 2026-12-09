@@ -1,5 +1,10 @@
 {
   "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "^.*white.*$" }],
+      "destination": "/questionnaire-white-shop/index.html"
+    },
     { "source": "/white-shop", "destination": "/questionnaire-white-shop/index.html" }
   ]
 }
