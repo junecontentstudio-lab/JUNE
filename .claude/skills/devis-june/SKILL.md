@@ -53,7 +53,7 @@ Copie `assets/exemple-white-shop.json` vers `devis/<slug>.json` dans le dépôt 
 | Champ | Rôle |
 |---|---|
 | `slug` | court, sans accent (ex. `hotel-les-grandes-rousses`) ; donne le dossier `devis-<slug>/` |
-| `numero` | à laisser vide : le script prend le suivant (JCS-2026-002…) |
+| `numero` | à laisser vide : le script prend le suivant (JCS-2026-002…) et l'écrit dans le JSON, pour que les modifications suivantes gardent le même numéro |
 | `date` | à laisser vide pour aujourd'hui (format JJ/MM/AAAA) |
 | `route` | lien court ; par défaut `/devis-<slug>` |
 | `client.nom`, `client.adresse` | case « Pour » ; l'adresse est une liste de lignes |
@@ -76,7 +76,7 @@ Ce sont des retours que June a donnés sur le devis du White Shop. Respecte-les,
 - **Pas de détails qui font « écrit par une IA »** : pas de petits titres en majuscules espacées, pas d'étiquettes techniques, pas de tirets cadratins en cascade. Les titres de section du modèle suffisent.
 - **Pas de rythme de publication imposé.** On vend des quantités (« 4 réels », « 8 réels »). Le rythme n'apparaît qu'en exemple dans l'intro : « à publier au rythme qui vous convient. Par exemple, 4 réels couvrent un mois à un réel par semaine… ».
 - **Le planning de publication n'est pas inclus par défaut** : ne l'ajoute que si June le demande.
-- **Exemples de réels** : la page les affiche « Exemple 1, Exemple 2… », sans titre. Écris seulement la petite explication de June, reformulée proprement mais fidèlement (ex. « Vidéo avec tous les sacs dans la main. »). Une carte par lien, jamais « référence 1 / référence 2 ». Si June ne donne pas d'explication pour un lien, écris « Exemple de vidéo. » plutôt que d'inventer.
+- **Exemples de réels** : la page les affiche « Exemple 1, Exemple 2… », sans titre. Écris seulement la petite explication de June, reformulée proprement mais fidèlement (ex. « Vidéo avec tous les sacs dans la main. »). Une carte par lien, jamais « référence 1 / référence 2 ». Si June ne donne pas d'explication pour un lien, écris « Exemple de vidéo. » plutôt que d'inventer. Sans lien de June, pas d'exemple : laisse `idees` vide (la section se masque) et propose-lui d'en envoyer. N'invente pas d'idées sans lien : les cartes auraient un bouton « Voir l'exemple » qui ne mène nulle part.
 - **Le cadeau** porte un nom concret qui dit à quoi il sert (« Vidéo de présentation · pour le média @callmealpedhuez »), pas « Vidéo bonus ».
 - **Les noms propres** se recopient exactement comme June les écrit (société : **Harmonie Group**, pas « Harmony »). Dans le doute, demande.
 

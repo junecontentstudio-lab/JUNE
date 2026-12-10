@@ -111,7 +111,12 @@ def main():
     sortie = a.sortie or os.path.join(a.repo, f"devis-{slug}")
     date = cfg.get("date") or datetime.date.today().strftime("%d/%m/%Y")
     annee = date[-4:]
-    numero = cfg.get("numero") or prochain_numero(a.repo, studio["prefixe_numero"], annee, sortie)
+    existant = os.path.join(sortie, "index.html")
+    deja = re.findall(rf"{studio['prefixe_numero']}-\d{{4}}-\d{{3}}", open(existant, encoding="utf-8").read()) if os.path.exists(existant) else []
+    numero = cfg.get("numero") or (deja[0] if deja else prochain_numero(a.repo, studio["prefixe_numero"], annee, sortie))
+    if not cfg.get("numero") or not cfg.get("date"):  # on fige numéro et date dans le JSON pour les prochaines modifications
+        cfg["numero"], cfg["date"] = numero, date
+        json.dump(cfg, open(a.config, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     route = cfg.get("route") or f"/devis-{slug}"
     textes = dict(studio["textes_par_defaut"])
     for k in ("conditions", "intro_idees", "validation", "merci", "intro_moodboard"):

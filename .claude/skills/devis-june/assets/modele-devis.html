@@ -316,10 +316,11 @@ function render(){
 }
 $$("#switch button").forEach(b=>b.addEventListener("click",()=>{ opt=+b.dataset.o; render(); }));
 
-$("#chips").innerHTML=MOOD.map(m=>`<button type="button" class="chip" aria-pressed="false"><i></i>${esc(m)}</button>`).join("");
-$$(".chip").forEach(c=>c.addEventListener("click",()=>{ const m=c.textContent; mood.has(m)?mood.delete(m):mood.add(m); c.setAttribute("aria-pressed",mood.has(m)); }));
+if(MOOD.length){ $("#chips").innerHTML=MOOD.map(m=>`<button type="button" class="chip" aria-pressed="false"><i></i>${esc(m)}</button>`).join("");
+$$(".chip").forEach(c=>c.addEventListener("click",()=>{ const m=c.textContent; mood.has(m)?mood.delete(m):mood.add(m); c.setAttribute("aria-pressed",mood.has(m)); })); }
 
 const liked=new Set();
+if(IDEES.length){
 $("#ideaList").innerHTML=IDEES.map((d,i)=>`<div class="idea" data-i="${i}"><h3>Exemple ${i+1}</h3><p>${esc(d.p)}</p>
   <a class="see" href="${esc(d.url||`https://www.instagram.com/reel/${d.ref}/`)}" target="_blank" rel="noopener">Voir l'exemple sur Instagram ↗</a>
   <button type="button" class="pick" aria-pressed="false"><i></i>Cette idée me plaît</button></div>`).join("");
@@ -327,7 +328,7 @@ $$(".idea .pick").forEach(b=>b.addEventListener("click",()=>{ const c=b.closest(
   liked.has(i)?liked.delete(i):liked.add(i); c.classList.toggle("on",liked.has(i)); b.setAttribute("aria-pressed",liked.has(i));
   $("#picked").textContent=liked.size?`${liked.size} idée${liked.size>1?"s":""} cochée${liked.size>1?"s":""}`:"Aucune idée cochée pour l'instant"; }));
 const slide=d=>$("#ideaList").scrollBy({left:d*314,behavior:"smooth"});
-$("#prevI").addEventListener("click",()=>slide(-1)); $("#nextI").addEventListener("click",()=>slide(1));
+$("#prevI").addEventListener("click",()=>slide(-1)); $("#nextI").addEventListener("click",()=>slide(1)); }
 
 
 const bRows=[["Titulaire",BANQUE.titulaire],["IBAN",BANQUE.iban],["BIC",BANQUE.bic],["Banque",BANQUE.banque],["Référence du virement",`Devis ${DEVIS.numero} ${CLIENT.nom}`]];
