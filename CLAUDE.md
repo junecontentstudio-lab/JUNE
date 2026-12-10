@@ -184,7 +184,7 @@ Le salon a été trouvé grâce à une **offre découverte** (prestation offerte
 
 ## 11. Questions encore ouvertes
 
-- [ ] Quelle structure (micro ou SAS) facture June Content Studio, et pourquoi j'ai les deux ?
+- [x] Quelle structure facture June Content Studio : **SAS Harmony Group** (61 rue du Rouet, 13008 Marseille · SIRET 991 738 733 00013 · TVA FR07991738733). June confirme (10/12/2026) qu'elle peut facturer la création de contenu, TVA 20 %, sans autre mention à ajouter.
 - [ ] Combien d'heures ont réellement pris les projets du bateau et du salon ?
 - [ ] Mon objectif de CA pour cet hiver ?
 - [ ] Mes 5 lieux de rêve à l'Alpe d'Huez (hébergements, hôtels, boutiques) ?
@@ -249,4 +249,4 @@ Fichiers liés :
 | 29/10/2026 | Premier carrousel « studio sur place » (7 slides, scripts dans `post-studio/`) publié sur @junecontentstudio via Zernio (API `api.zernio.com`, compte Instagram connecté). Images avec photo de June gardées hors du dépôt (`post-studio/prive/`). |
 | 09/12/2026 | Questionnaire interactif « Votre projet photo & vidéo » pour le White Shop (`questionnaire-white-shop/`), en ligne sur Vercel : june-six-sandy.vercel.app/white-shop. Réponses reçues par mail via FormSubmit (test OK). |
 | 10/12/2026 | Proposition commerciale interactive pour le White Shop (`proposition-white-shop/`), en ligne : june-six-sandy.vercel.app/proposition (et whiteshop-june.vercel.app/proposition). Analyse du White Shop + 4 concurrents : `rapports/white-shop-2026-12-10.md`. Prix de la proposition à valider par June. |
-| 10/12/2026 | Devis interactif White Shop (`devis-white-shop/`), en ligne : whiteshop-june.vercel.app/devis. 2 formules (20 photos + 4 ou 8 réels, vidéo bonus offerte), moodboard, 9 idées de réels, validation « bon pour accord » par mail. Prix validés par June : 390 / 550 € HT. Coordonnées de la SAS ajoutées (activité déclarée : location d’articles, à vérifier avec un comptable). |
+| 10/12/2026 | Devis interactif White Shop (`devis-white-shop/`), en ligne : whiteshop-june.vercel.app/devis. 2 formules (20 photos + 4 ou 8 réels, vidéo bonus offerte), moodboard, 9 idées de réels, validation « bon pour accord » par mail. Prix validés par June : 390 / 550 € HT. Coordonnées de la SAS ajoutées ; June confirme que la SAS facture, TVA 20 %. |
