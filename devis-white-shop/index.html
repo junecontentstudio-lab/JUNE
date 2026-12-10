@@ -84,17 +84,25 @@ h2{font:400 clamp(40px,6vw,66px)/1 var(--serif);letter-spacing:-.01em;margin:8px
 .chip[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--ink)}
 
 /* idées de réels */
-.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.idea{display:flex;flex-direction:column;background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:24px 24px 20px;box-shadow:0 14px 30px -24px rgba(35,28,23,.45);transition:transform .5s var(--ease)}
-.idea:hover{transform:translateY(-4px)}
-.idea .n{font:italic 400 18px/1 var(--serif);color:var(--accent)}
-.idea h3{font:400 30px/1.02 var(--serif);margin:8px 0 10px}
-.idea p{font-size:15px;opacity:.85}
-.idea .ws-i{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(207,227,242,.7),rgba(248,243,234,.9));font-size:14.5px}
+.ideasTop{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}
+.picked{font:italic 400 20px/1.2 var(--serif);color:var(--accent)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:var(--card);font-size:19px;box-shadow:0 10px 24px -20px rgba(35,28,23,.5);transition:all .3s}
+.arrows button:hover{background:var(--ink);color:var(--cream)}
+.ideas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 26px;padding:6px 26px 26px;margin:0 -26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ideas::-webkit-scrollbar{display:none}
+.idea{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1.5px solid rgba(255,255,255,.9);border-radius:22px;padding:22px 22px 18px;box-shadow:0 14px 30px -24px rgba(35,28,23,.45);transition:border-color .3s,transform .5s var(--ease)}
+.idea.on{border-color:var(--accent);transform:translateY(-4px)}
+.idea .tag{align-self:flex-start;font-size:12.5px;background:rgba(168,104,47,.12);color:var(--accent);border-radius:999px;padding:4px 11px}
+.idea h3{font:400 29px/1.02 var(--serif);margin:12px 0 8px}
+.idea p{font-size:14.5px;opacity:.85}
+.idea .ws-i{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(207,227,242,.7),rgba(248,243,234,.9));font-size:14px}
 .idea .ws-i b{font:italic 400 17px var(--serif);color:var(--accent);display:block}
-.idea .refs{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px}
-.idea .refs a{font-size:13px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 11px;transition:background .3s}
-.idea .refs a:hover{background:var(--ink);color:var(--cream)}
+.idea .see{margin-top:auto;padding-top:14px;font-size:13.5px;color:var(--ink)}
+.idea .pick{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.75);border-radius:999px;padding:11px 14px;font-size:14.5px;font-weight:500;transition:all .3s}
+.idea .pick i{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(35,28,23,.3);flex:none;transition:all .3s}
+.idea.on .pick{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.idea.on .pick i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--ink)}
 
 /* validation */
 .ok-box{margin:80px 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(35,28,23,.55)}
@@ -200,7 +208,9 @@ footer b{color:var(--ink);font-weight:500}
   <section id="ideas">
     <div class="num">03</div>
     <h2>Des idées de <em>réels</em></h2>
-    <p class="intro">Des formats qui marchent très bien en ce moment pour des marques de vêtements, que j'adapterai à l'univers du White Shop. Les références sont là pour l'inspiration : chaque réel sera pensé pour vous.</p>
+    <p class="intro">Voici des exemples de réels qui marchent très bien en ce moment pour des marques de vêtements. Ce ne sont que des exemples : chaque réel sera repensé pour l'univers du White Shop. Cochez ceux qui vous plaisent, vos choix me seront envoyés avec votre réponse.</p>
+    <div class="ideasTop"><span class="picked" id="picked">Aucune idée cochée pour l'instant</span>
+      <div class="arrows"><button type="button" id="prevI" aria-label="Idées précédentes">←</button><button type="button" id="nextI" aria-label="Idées suivantes">→</button></div></div>
     <div class="ideas" id="ideaList"></div>
   </section>
 
@@ -270,35 +280,34 @@ const OPTIONS = {
 const MOOD = ["En boutique (intérieur)","Dehors, dans la station","Looks portés, mise en situation","Photo produit, détails",
               "Collection femme","Collection homme","Accessoires","L'équipe du shop","Ambiance neige","Après-ski, terrasse"];
 
-/* Idées de réels (références envoyées par June) */
+/* Idées de réels : un exemple par lien envoyé par June */
 const IDEES = [
-  { t:"Le teaser d'arrivage", p:"Un plan court qui annonce une nouveauté : « demain, 19h ». On crée l'attente.",
-    ws:"« Nouvelle collection Carhartt : demain au shop. » Un réel de 5 secondes avant chaque arrivage.",
-    refs:["DewyApsi1-N","DfSbM_tCy6p"] },
-  { t:"La collection présentée", p:"Les pièces dévoilées une à une, rythmées, sur fond simple.",
-    ws:"La maille, les doudounes, les accessoires : chaque nouvelle pièce présentée en 10 secondes.",
-    refs:["DezX9d0iHOK","De1PeUWiLg4"] },
+  { t:"Le teaser d'arrivage", p:"Un plan de 5 secondes qui annonce une nouveauté pour le lendemain. On crée l'attente.",
+    ws:"« Nouvelle maille : demain au shop. » Un réel très court avant chaque arrivage.", ref:"DewyApsi1-N" },
+  { t:"Le compte à rebours", p:"Une pièce phare montrée en mouvement, avec une date et une heure de sortie.",
+    ws:"Les nouvelles doudounes ou une collab' annoncées avec la date d'arrivée en boutique.", ref:"DfSbM_tCy6p" },
+  { t:"La collection présentée", p:"Les pièces dévoilées une à une, rythmées, sur un fond simple.",
+    ws:"La collection femme présentée pièce par pièce, dans le shop.", ref:"DezX9d0iHOK" },
+  { t:"« C'est arrivé »", p:"Un réel court qui annonce qu'une nouvelle collection est disponible.",
+    ws:"La collection homme ou les accessoires qui arrivent : « C'est en boutique. »", ref:"De1PeUWiLg4" },
   { t:"« Lequel vous préférez ? »", p:"5 tenues enchaînées en 7 secondes, et on fait voter en commentaire.",
-    ws:"5 looks du shop portés dans la station : homme, femme, accessoires. Les commentaires s'enchaînent.",
-    refs:["De9619ni7Ba"] },
-  { t:"L'ambiance matière", p:"Quelques plans très esthétiques, une phrase courte, beaucoup d'allure.",
-    ws:"Les manteaux, la fourrure, la maille en gros plan : « La saison des manteaux est ouverte. »",
-    refs:["DgKK_FbCKZn","Df5BikHCB0y"] },
+    ws:"5 looks du shop portés dans la station, homme et femme. Les commentaires s'enchaînent.", ref:"De9619ni7Ba" },
+  { t:"Une phrase, un look", p:"Quelques plans très esthétiques et une phrase courte qui donne du caractère.",
+    ws:"Un look White Shop et une phrase qui vous ressemble, avec votre ton et votre humour.", ref:"DgKK_FbCKZn" },
+  { t:"La saison des manteaux", p:"La matière en gros plan, une ambiance douce, une accroche de saison.",
+    ws:"Les manteaux, la fourrure et la maille : « La saison des manteaux est ouverte. »", ref:"Df5BikHCB0y" },
   { t:"L'après-ski", p:"Le look qu'on porte une fois les skis rangés.",
-    ws:"Un look White Shop en terrasse à l'heure de l'après-ski, dans la lumière de fin de journée.",
-    refs:["DSQFpf8gott"] },
-  { t:"Dans la neige", p:"Les vêtements portés au cœur de l'hiver, flocons et paysages.",
-    ws:"Vos doudounes et bonnets en pleine neige à l'Alpe : le décor fait le reste.",
-    refs:["DeO_hnHEd8r","Da-OlZJhQ0q"] },
+    ws:"Un look White Shop en terrasse à l'heure de l'après-ski, dans la lumière de fin de journée.", ref:"DSQFpf8gott" },
+  { t:"Le pays des merveilles", p:"Les vêtements portés au cœur de l'hiver, entre flocons et lumière.",
+    ws:"Vos doudounes et bonnets en pleine neige à l'Alpe : le décor fait le reste.", ref:"DeO_hnHEd8r" },
+  { t:"L'hiver en mouvement", p:"Des plans dynamiques dehors, dans le froid, avec un style sport chic.",
+    ws:"Les marques outdoor du shop portées sur les pistes ou dans les rues de la station.", ref:"Da-OlZJhQ0q" },
   { t:"Les lumières du shop", p:"Les portes qui s'ouvrent, la lumière qui s'allume, l'accueil.",
-    ws:"L'ouverture du matin ou la vitrine allumée le soir, pour donner envie de passer.",
-    refs:["DghLDWPh8-4"] },
+    ws:"L'ouverture du matin ou la vitrine allumée le soir, pour donner envie de passer.", ref:"DghLDWPh8-4" },
   { t:"L'humour de l'équipe", p:"Un sketch court sur l'accueil, qui fait sourire et qu'on partage.",
-    ws:"« Promis, on vous accueille avec le sourire dès 10h » : vos réels avec l'équipe sont déjà vos meilleurs.",
-    refs:["DfFqm_2IQnR"] },
+    ws:"« Promis, on vous accueille avec le sourire dès 10h » : vos réels avec l'équipe sont déjà vos meilleurs.", ref:"DfFqm_2IQnR" },
   { t:"Le save the date", p:"Une annonce d'événement courte et élégante.",
-    ws:"Soirée au shop, partenariat avec un commerce de la station, dernier jour de la saison…",
-    refs:["Dfw7nbWAME4"] }
+    ws:"Soirée au shop, partenariat avec un commerce de la station, dernier jour de la saison…", ref:"Dfw7nbWAME4" }
 ];
 
 /* ========================================================= */
@@ -324,9 +333,16 @@ $$("#switch button").forEach(b=>b.addEventListener("click",()=>{ opt=+b.dataset.
 $("#chips").innerHTML=MOOD.map(m=>`<button type="button" class="chip" aria-pressed="false"><i></i>${esc(m)}</button>`).join("");
 $$(".chip").forEach(c=>c.addEventListener("click",()=>{ const m=c.textContent; mood.has(m)?mood.delete(m):mood.add(m); c.setAttribute("aria-pressed",mood.has(m)); }));
 
-$("#ideaList").innerHTML=IDEES.map((d,i)=>`<div class="idea rv"><div class="n">${String(i+1).padStart(2,"0")}</div><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p>
+const liked=new Set();
+$("#ideaList").innerHTML=IDEES.map((d,i)=>`<div class="idea" data-i="${i}"><span class="tag">Exemple ${String(i+1).padStart(2,"0")}</span><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p>
   <div class="ws-i"><b>Pour le White Shop</b>${esc(d.ws)}</div>
-  <div class="refs">${d.refs.map((r,k)=>`<a href="https://www.instagram.com/reel/${r}/" target="_blank" rel="noopener">Voir la référence${d.refs.length>1?" "+(k+1):""} ↗</a>`).join("")}</div></div>`).join("");
+  <a class="see" href="https://www.instagram.com/reel/${d.ref}/" target="_blank" rel="noopener">Voir l'exemple sur Instagram ↗</a>
+  <button type="button" class="pick" aria-pressed="false"><i></i>Cette idée me plaît</button></div>`).join("");
+$$(".idea .pick").forEach(b=>b.addEventListener("click",()=>{ const c=b.closest(".idea"), i=+c.dataset.i;
+  liked.has(i)?liked.delete(i):liked.add(i); c.classList.toggle("on",liked.has(i)); b.setAttribute("aria-pressed",liked.has(i));
+  $("#picked").textContent=liked.size?`${liked.size} idée${liked.size>1?"s":""} cochée${liked.size>1?"s":""}`:"Aucune idée cochée pour l'instant"; }));
+const slide=d=>$("#ideaList").scrollBy({left:d*314,behavior:"smooth"});
+$("#prevI").addEventListener("click",()=>slide(-1)); $("#nextI").addEventListener("click",()=>slide(1));
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
 $$(".rv").forEach(el=>io.observe(el));
@@ -338,7 +354,7 @@ $("#form").addEventListener("submit",async e=>{
   btn.disabled=true; btn.textContent="Envoi…"; $("#fErr").textContent="";
   const fields={ _subject:`✅ Devis ${DEVIS.numero} validé · White Shop · ${O.titre}`, _template:"table", _captcha:"false",
     "Devis":DEVIS.numero, "Formule":`${O.titre} (${O.pour})`, "Montant":`${eur(ht)} HT · ${eur(ht*(1+TVA))} TTC`,
-    "Moodboard":[...mood].join(", ")||"—", "Nom":$("#fNom").value, "Contact":$("#fCon").value, "Message":$("#fMsg").value||"—", "Bon pour accord":"Oui" };
+    "Moodboard":[...mood].join(", ")||"—", "Idées de réels cochées":[...liked].sort((x,y)=>x-y).map(i=>`${i+1}. ${IDEES[i].t}`).join(" · ")||"—", "Nom":$("#fNom").value, "Contact":$("#fCon").value, "Message":$("#fMsg").value||"—", "Bon pour accord":"Oui" };
   try{ await send(fields);
     $("#formBody").innerHTML=`<p class="done">Merci ${esc($("#fNom").value.split(" ")[0])} !<br><em style="color:var(--accent2)">Je vous recontacte très vite pour le moodboard et la date du shooting.</em></p><p style="font:italic 600 28px var(--june);margin-top:18px">June</p>`;
   }catch(err){ $("#fErr").textContent="L'envoi n'a pas fonctionné"+(err&&err.message?" : "+err.message:". Réessayez ou écrivez-moi sur Instagram."); btn.disabled=false; btn.textContent="Réessayer"; }
