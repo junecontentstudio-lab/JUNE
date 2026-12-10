@@ -17,6 +17,10 @@
     {
       "source": "/proposition",
       "destination": "/proposition-white-shop/index.html"
+    },
+    {
+      "source": "/devis",
+      "destination": "/devis-white-shop/index.html"
     }
   ]
 }
