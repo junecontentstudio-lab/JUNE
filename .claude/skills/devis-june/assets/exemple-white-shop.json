@@ -1,0 +1,49 @@
+{
+  "_note": "Exemple réel : le devis du White Shop (validé par June le 10/12/2026). À copier comme point de départ.",
+  "slug": "white-shop",
+  "numero": "JCS-2026-001",
+  "date": "10/12/2026",
+  "route": "/devis",
+  "client": { "nom": "White Shop", "adresse": ["200 avenue des Jeux", "38750 Alpe d'Huez"] },
+  "logo": "questionnaire-white-shop/logo-white-shop.png",
+  "logo_rond": false,
+  "lien_proposition": "/proposition",
+  "sous_titre": "Présentation de la collection homme, femme et accessoires du White Shop, en photos et en réels.",
+  "intro_formules": "Les deux comprennent la même séance photo. La différence, c'est le nombre de réels : 4 ou 8 vidéos montées, à publier au rythme qui vous convient. Par exemple, 4 réels couvrent un mois à un réel par semaine ; avec 8 réels, vous pouvez en publier deux par semaine pendant un mois.",
+  "option_par_defaut": 2,
+  "options": [
+    { "titre": "L'essentiel", "bouton": "4 réels", "pour": "20 photos + 4 réels", "resume": "4 vidéos montées",
+      "lignes": [
+        { "d": "Préparation & moodboard", "s": "On définit ensemble l'ambiance, les lieux et les looks", "inclus": true },
+        { "d": "Shooting photo", "s": "Collection homme, femme et accessoires · retouche incluse", "q": "20 photos", "p": 240 },
+        { "d": "Réels montés", "s": "Tournage + montage, prêts à publier", "q": "4 réels", "p": 150 },
+        { "d": "Rushs vidéo", "s": "Tous les plans tournés, pour vos stories", "inclus": true },
+        { "d": "Vidéo de présentation", "s": "Une vidéo qui présente le White Shop, pour le média @callmealpedhuez", "q": "1 vidéo", "p": 60, "offert": true }
+      ] },
+    { "titre": "Le mois complet", "bouton": "8 réels", "pour": "20 photos + 8 réels", "resume": "8 vidéos montées",
+      "lignes": [
+        { "d": "Préparation & moodboard", "s": "On définit ensemble l'ambiance, les lieux et les looks", "inclus": true },
+        { "d": "Shooting photo", "s": "Collection homme, femme et accessoires · retouche incluse", "q": "20 photos", "p": 240 },
+        { "d": "Réels montés", "s": "Tournage + montage, prêts à publier", "q": "8 réels", "p": 310 },
+        { "d": "Rushs vidéo", "s": "Tous les plans tournés, pour vos stories", "inclus": true },
+        { "d": "Vidéo de présentation", "s": "Une vidéo qui présente le White Shop, pour le média @callmealpedhuez", "q": "1 vidéo", "p": 60, "offert": true }
+      ] }
+  ],
+  "moodboard": ["En boutique (intérieur)", "Dehors, dans la station", "Looks portés, mise en situation", "Photo produit, détails",
+                "Collection femme", "Collection homme", "Accessoires", "L'équipe du shop", "Ambiance neige", "Après-ski, terrasse"],
+  "intro_idees": "Voici des exemples de réels qui marchent très bien en ce moment pour des marques de vêtements. Ce ne sont que des exemples : chaque réel sera repensé pour l'univers du White Shop. Cochez ceux qui vous plaisent, vos choix me seront envoyés avec votre réponse.",
+  "idees": [
+    { "p": "Montage de vidéos superposées, avec plusieurs couleurs différentes à mettre en valeur.", "ref": "DewyApsi1-N" },
+    { "p": "Idée de vidéo pour présenter une collection.", "ref": "DezX9d0iHOK" },
+    { "p": "Exemple de vidéo pour présenter une collection.", "ref": "De1PeUWiLg4" },
+    { "p": "Une vidéo avec en texte « Les favoris de la saison ».", "ref": "DfSbM_tCy6p" },
+    { "p": "Texte sur la vidéo « 5 outfits », avec la marque du pull.", "ref": "De9619ni7Ba" },
+    { "p": "Vidéo avec tous les sacs dans la main.", "ref": "Df5BikHCB0y" },
+    { "p": "Exemple de vidéo avec un style vestimentaire qui change.", "ref": "DgKK_FbCKZn" },
+    { "p": "Exemple de vidéo avec une valise, pour mettre en avant plusieurs pièces.", "ref": "DSQFpf8gott" },
+    { "p": "Trend avec transition.", "ref": "DeO_hnHEd8r" },
+    { "p": "Exemple de vidéo.", "ref": "Da-OlZJhQ0q" },
+    { "p": "Présentation du lieu.", "ref": "DghLDWPh8-4" },
+    { "p": "Vidéo pour annoncer une nouvelle collection.", "ref": "Dfw7nbWAME4" }
+  ]
+}

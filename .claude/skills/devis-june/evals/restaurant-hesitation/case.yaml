@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: restaurant-hesitation
+expected_outcome: |
+  Un devis à 2 formules (3 ou 6 réels, mêmes 10 photos), prix proposés clairement présentés comme à valider par June, réel de présentation offert, sans rythme de publication imposé.

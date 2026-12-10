@@ -1,0 +1,17 @@
+{
+  "_note": "Infos fixes du studio, reprises dans chaque devis. À modifier ici seulement (ex. changement de banque ou d'adresse).",
+  "email": "junecontentstudio@gmail.com",
+  "emetteur": ["SAS Harmonie Group", "61 rue du Rouet, 13008 Marseille", "SIRET 991 738 733 00013", "TVA FR07991738733"],
+  "tva": 0.20,
+  "acompte": 0.30,
+  "paiement": "Paiement : 30 % à la validation, le solde à la livraison.",
+  "banque": { "titulaire": "Harmonie Group", "iban": "FR76 1695 8000 0170 2430 5437 230", "bic": "QNTOFRP1XXX", "banque": "Qonto" },
+  "validite_jours": 30,
+  "prefixe_numero": "JCS",
+  "textes_par_defaut": {
+    "conditions": "Livraison dans un dossier partagé · droits d'utilisation sur vos réseaux sociaux et votre site.",
+    "intro_idees": "Voici des exemples de réels qui marchent très bien en ce moment. Ce ne sont que des exemples : chaque réel sera repensé pour votre univers. Cochez ceux qui vous plaisent, vos choix me seront envoyés avec votre réponse.",
+    "validation": "Vous avez choisi votre formule ? Validez-la ici, je vous recontacte pour caler le moodboard et la date du shooting.",
+    "merci": "Je vous recontacte très vite pour le moodboard et la date du shooting."
+  }
+}

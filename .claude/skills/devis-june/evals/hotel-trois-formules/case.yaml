@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hotel-trois-formules
+expected_outcome: |
+  Un devis en ligne au design June, 3 formules aux bons prix HT/TTC, story offerte barrée, 2 exemples de réels à cocher, route Vercel ajoutée.
