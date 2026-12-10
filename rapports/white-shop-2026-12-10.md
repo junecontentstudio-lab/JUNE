@@ -53,4 +53,29 @@
 
 ## Concurrents et marques dans le même esprit
 
-_(section complétée ci-dessous)_
+> Boutiques de vêtements indépendantes en station (trouvées via Google Maps + Instagram, 25 derniers posts chacune).
+
+| Compte | Où | Abonnés | Ce qui marche chez eux | À retenir pour le White Shop |
+|---|---|---|---|---|
+| [@sport_boutique_meribel](https://www.instagram.com/sport_boutique_meribel) | Méribel, multimarque (Moncler, Sorel, Millet…) depuis 1947 | 876 | **Réel humour de l'équipe** (« séance de fitness version hiver » : 7 200 vues, leur record) ; **série portraits de l'équipe** (Tanguy, Svetlana, Audrey, Charles) ; l'histoire de la boutique depuis 1947 | La même recette que le White Shop (l'équipe = ce qui marche), mais en **série régulière** : « Faites la connaissance de… » |
+| [@immersionconceptstore](https://www.instagram.com/immersionconceptstore) | Serre Chevalier / Briançon, concept store + coffee shop | 1 758 | Carrousels produit portés, très réguliers (2-3/semaine) ; le meilleur : « Looks homme, plusieurs styles, à vous de choisir » (103 j'aime) | La régularité seule ne suffit pas (25-40 j'aime) : il faut **des personnes et une question** (« lequel vous préférez ? »). Leur **vidéo collective « 5 commerces briançonnais vous souhaitent de joyeuses fêtes »** a fait 4 150 vues |
+| [@marlieconceptstore](https://www.instagram.com/marlieconceptstore) | Briançon & Chantemerle (Serre Chevalier) | 1 195 | Beaux textes de marque, mais engagement très faible (0-15 j'aime) ; le meilleur : le réel « la boutique fait peau neuve » | Les fiches produit « catalogue » ne marchent pas ; les **coulisses de la boutique**, si |
+| [@patagoniachamonix](https://www.instagram.com/patagoniachamonix) | Chamonix, magasin Patagonia (marque vendue au White Shop) | 5 469 | **Événements avec la communauté** : trail du matin + petit-déj, bloc, projection de film, collecte de vêtements « seconde vie » (110-160 j'aime) ; premières neiges | La boutique comme **lieu de rendez-vous** de la station, pas seulement un magasin |
+
+### Ce qu'on en tire : idées de contenu pour le White Shop
+
+**Vidéos (réels)**
+1. **« Faites la connaissance de… »** : une série portrait de Dédé, Sandra, Clem, Jessie (leur rôle, leur pièce préférée, leur spot à l'Alpe). Format qui marche à Méribel, et l'équipe est déjà le point fort du White Shop.
+2. **Humour d'équipe** : un sketch court par semaine (Dédé contre la doudoune, « les clients en février vs en avril », « quand quelqu'un demande s'il y a des soldes »). Leurs meilleurs chiffres et ceux de Méribel.
+3. **Vidéo collective des commerçants de l'Alpe** (comme les 5 commerces de Briançon) : vœux de Noël ou d'ouverture avec le Solar Coffee, le caviste Marcon, le Sporting… Tout le monde la partage, et ça peut devenir un service que **je vends à plusieurs commerces à la fois**.
+4. **POV ouverture du shop** à 9h30 + **fermeture du soir** (vitrine allumée, neige).
+5. **« Les questions qu'on nous pose »** : retours, tailles, chaleur d'une doudoune sur les pistes.
+6. **Événement de la station** au shop : sortie raquettes ou rando du matin + café (inspiré de Patagonia Chamonix, et le White Shop vend Patagonia).
+
+**Photos (carrousels)**
+7. **« Lequel vous préférez ? »** : 3 looks portés, on vote en commentaire (le format qui marche chez Immersion).
+8. **Looks portés en extérieur** par l'équipe ou des clients fidèles : le format de leurs meilleurs carrousels (« Deux sœurettes en Patagonia », 261 j'aime).
+9. **L'histoire du shop** : ouvert en décembre 2019 par Dédé et Sandra, ce qui a changé, les marques qui sont arrivées (comme les 1947 de Méribel).
+10. **Premières neiges / grand beau** : le shop et ses looks dans le décor du jour, posté le jour même.
+
+> À surveiller : aucun de ces comptes ne dépasse 2 000 abonnés (sauf Patagonia) ; on s'inspire des **formats** qui sortent du lot, pas des moyennes.
