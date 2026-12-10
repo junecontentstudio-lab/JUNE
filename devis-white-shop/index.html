@@ -124,6 +124,19 @@ h2{font:400 clamp(40px,6vw,66px)/1 var(--serif);letter-spacing:-.01em;margin:8px
 .done{font:400 32px/1.15 var(--serif)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
+/* règlement */
+.bank{margin-top:16px;display:grid;grid-template-columns:1fr 1.3fr;background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(35,28,23,.55)}
+.bank .l{padding:34px}.bank .l h2{margin-top:0}
+.bank .amt{margin-top:18px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(207,227,242,.7),rgba(248,243,234,.9))}
+.bank .amt span{font-size:14px;opacity:.75}.bank .amt b{display:block;font:400 44px/1.05 var(--serif);font-weight:400;color:var(--accent)}
+.bank .r{padding:30px 34px;display:grid;gap:4px;align-content:center}
+.bank .row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.bank .row:last-child{border-bottom:0}
+.bank .row small{display:block;font-size:13px;color:var(--mute)}
+.bank .row div b{font-weight:500;font-size:16px;word-break:break-all}
+.cp{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:999px;padding:8px 14px;font-size:13.5px;transition:all .3s}
+.cp:hover,.cp.ok{background:var(--ink);color:var(--cream)}
+@media (max-width:760px){.bank{grid-template-columns:1fr}.bank .r{padding:10px 22px 24px}}
 footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0 34px;font-size:13.5px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
 footer b{color:var(--ink);font-weight:500}
@@ -136,6 +149,7 @@ footer b{color:var(--ink);font-weight:500}
   .switch button{padding:11px 14px;font-size:14.5px}
 }
 @media print{
+  .bank{box-shadow:none;border:1px solid #ddd}.cp{display:none}
   @page{size:A4;margin:12mm}
   .bg{display:none}body{background:#fff}
   .rv{opacity:1;transform:none}
@@ -239,6 +253,17 @@ footer b{color:var(--ink);font-weight:500}
       </div>
     </form>
   </div>
+
+  <!-- ===================== RÈGLEMENT ===================== -->
+  <div class="bank rv" id="reglement">
+    <div class="l">
+      <div class="num">05</div>
+      <h2>Le <em>règlement</em></h2>
+      <p style="font-size:16px;opacity:.85">Pour valider le devis, il suffit de régler l'acompte de 30 % par virement. Le solde sera à régler à la livraison.</p>
+      <div class="amt"><span>Acompte à régler · <span id="bOpt"></span></span><b id="bAcompte"></b><span id="bSolde"></span></div>
+    </div>
+    <div class="r" id="bRows"></div>
+  </div>
 </main>
 
 <footer>
@@ -256,6 +281,8 @@ const EMAIL = "junecontentstudio@gmail.com";
 const DEVIS = { numero:"JCS-2026-001", date:"10/12/2026" };
 const EMETTEUR = ["61 rue du Rouet, 13008 Marseille","SIRET 991 738 733 00013","TVA FR07991738733"];
 const TVA = 0.20;
+const BANQUE = { titulaire:"Harmonie Group", iban:"FR76 1695 8000 0170 2430 5437 230", bic:"QNTOFRP1XXX", banque:"Qonto" };
+const ACOMPTE = 0.30;
 const PAIEMENT = "Paiement : 30 % à la validation, le solde à la livraison.";
 
 const OPTIONS = {
@@ -312,6 +339,8 @@ function render(){
     <div class="p">${l.offert?`<s style="opacity:.5;font-style:normal">${eur(l.p)}</s> 0 €`:l.inclus?"Inclus":eur(l.p)}</div></div>`).join("");
   $("#tHT").textContent=eur(ht); $("#tTVA").textContent=eur(tva); $("#tTTC").textContent=eur(ht+tva);
   $("#recapOpt") && ($("#recapOpt").textContent=`${O.titre} · ${O.pour}`);
+  const ttc=ht+tva, ac=Math.round(ttc*ACOMPTE*100)/100;
+  $("#bOpt").textContent=O.titre; $("#bAcompte").textContent=eur(ac)+" TTC"; $("#bSolde").textContent=`Solde à la livraison : ${eur(Math.round((ttc-ac)*100)/100)} TTC`;
   $("#recapTot") && ($("#recapTot").textContent=`${eur(ht)} HT · ${eur(ht+tva)} TTC`);
 }
 $$("#switch button").forEach(b=>b.addEventListener("click",()=>{ opt=+b.dataset.o; render(); }));
@@ -329,6 +358,11 @@ $$(".idea .pick").forEach(b=>b.addEventListener("click",()=>{ const c=b.closest(
 const slide=d=>$("#ideaList").scrollBy({left:d*314,behavior:"smooth"});
 $("#prevI").addEventListener("click",()=>slide(-1)); $("#nextI").addEventListener("click",()=>slide(1));
 
+
+const bRows=[["Titulaire",BANQUE.titulaire],["IBAN",BANQUE.iban],["BIC",BANQUE.bic],["Banque",BANQUE.banque],["Référence du virement",`Devis ${DEVIS.numero} White Shop`]];
+$("#bRows").innerHTML=bRows.map(([k,v])=>`<div class="row"><div><small>${k}</small><b>${esc(v)}</b></div>${k==="Banque"?"":`<button type="button" class="cp" data-v="${esc(v.replace(/ /g,k==="IBAN"?"":" "))}">Copier</button>`}</div>`).join("");
+$$(".cp").forEach(b=>b.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(b.dataset.v);}catch(e){ const t=document.createElement("textarea"); t.value=b.dataset.v; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  b.textContent="Copié ✓"; b.classList.add("ok"); setTimeout(()=>{ b.textContent="Copier"; b.classList.remove("ok"); },1800); }));
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.1});
 $$(".rv").forEach(el=>io.observe(el));
 $("#printBtn").addEventListener("click",()=>print());
