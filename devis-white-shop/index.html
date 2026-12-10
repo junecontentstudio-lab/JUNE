@@ -162,12 +162,12 @@ footer b{color:var(--ink);font-weight:500}
   <section id="devis">
     <div class="num">01</div>
     <h2>Deux formules, <em>à vous de choisir</em></h2>
-    <p class="intro">Les deux comprennent la même séance photo. La différence, c'est le nombre de réels : de quoi publier une fois ou deux fois par semaine pendant un mois.</p>
+    <p class="intro">Les deux comprennent la même séance photo. La différence, c'est le nombre de réels : 4 ou 8 vidéos montées, à publier au rythme qui vous convient. Par exemple, 4 réels couvrent un mois à un réel par semaine ; avec 8 réels, vous pouvez en publier deux par semaine pendant un mois.</p>
 
     <div class="switch no-print" id="switch" data-o="2">
       <span class="knob"></span>
-      <button data-o="1">4 réels · 1 par semaine</button>
-      <button data-o="2" class="on">8 réels · 2 par semaine</button>
+      <button data-o="1">4 réels</button>
+      <button data-o="2" class="on">8 réels</button>
     </div>
 
     <div class="quote">
@@ -249,22 +249,21 @@ const TVA = 0.20;
 const PAIEMENT = "Paiement : 30 % à la validation, le solde à la livraison.";
 
 const OPTIONS = {
-  1: { titre:"L'essentiel", pour:"20 photos + 4 réels", rythme:"1 réel par semaine<br>pendant 1 mois",
+  1: { titre:"L'essentiel", pour:"20 photos + 4 réels", rythme:"4 vidéos montées",
        lignes:[
          { d:"Préparation & moodboard", s:"On définit ensemble l'ambiance, les lieux et les looks", q:"", p:0, inclus:true },
          { d:"Shooting photo", s:"Collection homme, femme et accessoires · retouche incluse", q:"20 photos", p:240 },
          { d:"Réels montés", s:"Tournage + montage, prêts à publier", q:"4 réels", p:150 },
          { d:"Rushs vidéo", s:"Tous les plans tournés, pour vos stories", q:"", p:0, inclus:true },
-         { d:"Vidéo bonus", s:"Une vidéo supplémentaire offerte", q:"1 vidéo", p:60, offert:true }
+         { d:"Vidéo de présentation", s:"Une vidéo qui présente le White Shop, pour le média @callmealpedhuez", q:"1 vidéo", p:60, offert:true }
        ] },
-  2: { titre:"Le mois complet", pour:"20 photos + 8 réels", rythme:"2 réels par semaine<br>pendant 1 mois",
+  2: { titre:"Le mois complet", pour:"20 photos + 8 réels", rythme:"8 vidéos montées",
        lignes:[
          { d:"Préparation & moodboard", s:"On définit ensemble l'ambiance, les lieux et les looks", q:"", p:0, inclus:true },
          { d:"Shooting photo", s:"Collection homme, femme et accessoires · retouche incluse", q:"20 photos", p:240 },
          { d:"Réels montés", s:"Tournage + montage, prêts à publier", q:"8 réels", p:310 },
-         { d:"Planning de publication", s:"Calendrier du mois et légendes rédigées", q:"1 mois", p:0, inclus:true },
          { d:"Rushs vidéo", s:"Tous les plans tournés, pour vos stories", q:"", p:0, inclus:true },
-         { d:"Vidéo bonus", s:"Une vidéo supplémentaire offerte", q:"1 vidéo", p:60, offert:true }
+         { d:"Vidéo de présentation", s:"Une vidéo qui présente le White Shop, pour le média @callmealpedhuez", q:"1 vidéo", p:60, offert:true }
        ] }
 };
 
