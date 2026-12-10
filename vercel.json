@@ -2,9 +2,21 @@
   "rewrites": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "^.*white.*$" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "^.*white.*$"
+        }
+      ],
       "destination": "/questionnaire-white-shop/index.html"
     },
-    { "source": "/white-shop", "destination": "/questionnaire-white-shop/index.html" }
+    {
+      "source": "/white-shop",
+      "destination": "/questionnaire-white-shop/index.html"
+    },
+    {
+      "source": "/proposition",
+      "destination": "/proposition-white-shop/index.html"
+    }
   ]
 }
