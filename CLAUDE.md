@@ -184,7 +184,7 @@ Le salon a été trouvé grâce à une **offre découverte** (prestation offerte
 
 ## 11. Questions encore ouvertes
 
-- [x] Quelle structure facture June Content Studio : **SAS Harmony Group** (61 rue du Rouet, 13008 Marseille · SIRET 991 738 733 00013 · TVA FR07991738733). June confirme (10/12/2026) qu'elle peut facturer la création de contenu, TVA 20 %, sans autre mention à ajouter.
+- [x] Quelle structure facture June Content Studio : **SAS Harmonie Group** (61 rue du Rouet, 13008 Marseille · SIRET 991 738 733 00013 · TVA FR07991738733). June confirme (10/12/2026) qu'elle peut facturer la création de contenu, TVA 20 %, sans autre mention à ajouter.
 - [ ] Combien d'heures ont réellement pris les projets du bateau et du salon ?
 - [ ] Mon objectif de CA pour cet hiver ?
 - [ ] Mes 5 lieux de rêve à l'Alpe d'Huez (hébergements, hôtels, boutiques) ?
