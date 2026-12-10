@@ -1,0 +1,77 @@
+{
+  "slug": "igloo-club",
+  "numero": "JCS-2026-002",
+  "date": "10/12/2026",
+  "route": "/devis-igloo-club",
+  "client": {
+    "nom": "Igloo Club",
+    "adresse": [
+      "161 rue du Coulet",
+      "38750 Huez – Alpe d'Huez"
+    ]
+  },
+  "logo": "devis/logos/logo-igloo.png",
+  "logo_rond": true,
+  "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
+  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. Au minimum 2 à 3 publications par semaine en fonction de la programmation du club, des stories chaque jour, et 1 à 2 shootings par mois selon les besoins. Le prix est par mois.",
+  "option_par_defaut": 1,
+  "options": [
+    {
+      "titre": "Accompagnement mensuel",
+      "pour": "2 à 3 posts par semaine minimum · stories quotidiennes · 1 à 2 shootings par mois",
+      "resume": "Prix par mois",
+      "lignes": [
+        {
+          "d": "Calendrier éditorial",
+          "s": "Chaque mois, je vous envoie le programme à valider, calé sur la programmation du club",
+          "inclus": true
+        },
+        {
+          "d": "Shootings au club",
+          "s": "Photo et vidéo, en soirée et en coulisses, en fonction des besoins · retouche incluse",
+          "q": "1 à 2 par mois",
+          "p": 300
+        },
+        {
+          "d": "Création de contenu",
+          "s": "Réels, photos, carrousels et annonces des soirées (DJ, guests, événements) · montage et retouche inclus",
+          "q": "2 à 3 posts par semaine minimum",
+          "p": 540
+        },
+        {
+          "d": "Stories quotidiennes",
+          "s": "L'ambiance du soir, les coulisses, le rappel de la soirée du jour",
+          "q": "Tous les jours",
+          "p": 100
+        },
+        {
+          "d": "Gestion des avis Google",
+          "s": "Suivi de vos avis et réponse à chacun, pour soigner la réputation du club",
+          "p": 150
+        },
+        {
+          "d": "Gestion des réseaux et de la communauté",
+          "s": "Publication, légendes, réponses aux commentaires et aux messages",
+          "p": 100
+        },
+        {
+          "d": "Point du mois",
+          "s": "Ce qui a marché, ce qu'on ajuste le mois suivant",
+          "inclus": true
+        },
+        {
+          "d": "Vidéo de présentation",
+          "s": "Une vidéo qui présente l'Igloo, pour le média @callmealpedhuez",
+          "q": "1 vidéo",
+          "p": 120,
+          "offert": true
+        }
+      ]
+    }
+  ],
+  "conditions": "Prix par mois, pour la saison du 15 décembre 2026 au 15 avril 2027 (4 mois). Chaque mois : 30 % à la validation du calendrier, le solde en fin de mois. Livraison dans un dossier partagé · droits d'utilisation sur vos réseaux sociaux et votre site.",
+  "moodboard": [],
+  "idees": [],
+  "validation": "Vous avez choisi votre formule ? Validez-la ici, je vous recontacte pour caler le premier calendrier et les dates des shootings.",
+  "merci": "Je vous recontacte très vite pour le premier calendrier et les dates des shootings."
+}

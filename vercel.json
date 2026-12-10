@@ -21,6 +21,10 @@
     {
       "source": "/devis",
       "destination": "/devis-white-shop/index.html"
+    },
+    {
+      "source": "/devis-igloo-club",
+      "destination": "/devis-igloo-club/index.html"
     }
   ]
 }
