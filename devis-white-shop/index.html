@@ -254,7 +254,7 @@ footer b{color:var(--ink);font-weight:500}
    ========================================================= */
 const EMAIL = "junecontentstudio@gmail.com";
 const DEVIS = { numero:"JCS-2026-001", date:"10/12/2026" };
-const EMETTEUR = "";              // ex. "12 rue …, 38750 Huez · SIRET … · TVA FR…"  (à compléter)
+const EMETTEUR = ["61 rue du Rouet, 13008 Marseille","SIRET 991 738 733 00013","TVA FR07991738733"];
 const TVA = 0.20;
 const PAIEMENT = "Paiement : 30 % à la validation, le solde à la livraison.";
 
@@ -300,7 +300,7 @@ const IDEES = [
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>n.toLocaleString("fr-FR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).replace(/ | /g," ")+" €";
-$("#dNum").textContent="N° "+DEVIS.numero; $("#dDate").textContent=DEVIS.date; $("#emInfos").textContent=EMETTEUR; $("#payCond").textContent=PAIEMENT;
+$("#dNum").textContent="N° "+DEVIS.numero; $("#dDate").textContent=DEVIS.date; $("#emInfos").innerHTML=EMETTEUR.map(esc).join("<br>"); $("#payCond").textContent=PAIEMENT;
 
 let opt=2; const mood=new Set();
 function total(o){ return OPTIONS[o].lignes.reduce((a,l)=>a+(l.offert||l.inclus?0:l.p),0); }
