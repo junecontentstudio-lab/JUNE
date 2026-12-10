@@ -94,7 +94,7 @@ h2{font:400 clamp(40px,6vw,66px)/1 var(--serif);letter-spacing:-.01em;margin:8px
 .idea{flex:0 0 300px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1.5px solid rgba(255,255,255,.9);border-radius:22px;padding:22px 22px 18px;box-shadow:0 14px 30px -24px rgba(35,28,23,.45);transition:border-color .3s,transform .5s var(--ease)}
 .idea.on{border-color:var(--accent);transform:translateY(-4px)}
 .idea .tag{align-self:flex-start;font-size:12.5px;background:rgba(168,104,47,.12);color:var(--accent);border-radius:999px;padding:4px 11px}
-.idea h3{font:400 29px/1.02 var(--serif);margin:12px 0 8px}
+.idea h3{font:400 34px/1 var(--serif);margin:0 0 10px}.idea{flex-basis:260px!important}
 .idea p{font-size:14.5px;opacity:.85}
 .idea .ws-i{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(207,227,242,.7),rgba(248,243,234,.9));font-size:14px}
 .idea .ws-i b{font:italic 400 17px var(--serif);color:var(--accent);display:block}
@@ -282,32 +282,18 @@ const MOOD = ["En boutique (intérieur)","Dehors, dans la station","Looks porté
 
 /* Idées de réels : un exemple par lien envoyé par June */
 const IDEES = [
-  { t:"Le teaser d'arrivage", p:"Un plan de 5 secondes qui annonce une nouveauté pour le lendemain. On crée l'attente.",
-    ws:"« Nouvelle maille : demain au shop. » Un réel très court avant chaque arrivage.", ref:"DewyApsi1-N" },
-  { t:"Le compte à rebours", p:"Une pièce phare montrée en mouvement, avec une date et une heure de sortie.",
-    ws:"Les nouvelles doudounes ou une collab' annoncées avec la date d'arrivée en boutique.", ref:"DfSbM_tCy6p" },
-  { t:"La collection présentée", p:"Les pièces dévoilées une à une, rythmées, sur un fond simple.",
-    ws:"La collection femme présentée pièce par pièce, dans le shop.", ref:"DezX9d0iHOK" },
-  { t:"« C'est arrivé »", p:"Un réel court qui annonce qu'une nouvelle collection est disponible.",
-    ws:"La collection homme ou les accessoires qui arrivent : « C'est en boutique. »", ref:"De1PeUWiLg4" },
-  { t:"« Lequel vous préférez ? »", p:"5 tenues enchaînées en 7 secondes, et on fait voter en commentaire.",
-    ws:"5 looks du shop portés dans la station, homme et femme. Les commentaires s'enchaînent.", ref:"De9619ni7Ba" },
-  { t:"Une phrase, un look", p:"Quelques plans très esthétiques et une phrase courte qui donne du caractère.",
-    ws:"Un look White Shop et une phrase qui vous ressemble, avec votre ton et votre humour.", ref:"DgKK_FbCKZn" },
-  { t:"La saison des manteaux", p:"La matière en gros plan, une ambiance douce, une accroche de saison.",
-    ws:"Les manteaux, la fourrure et la maille : « La saison des manteaux est ouverte. »", ref:"Df5BikHCB0y" },
-  { t:"L'après-ski", p:"Le look qu'on porte une fois les skis rangés.",
-    ws:"Un look White Shop en terrasse à l'heure de l'après-ski, dans la lumière de fin de journée.", ref:"DSQFpf8gott" },
-  { t:"Le pays des merveilles", p:"Les vêtements portés au cœur de l'hiver, entre flocons et lumière.",
-    ws:"Vos doudounes et bonnets en pleine neige à l'Alpe : le décor fait le reste.", ref:"DeO_hnHEd8r" },
-  { t:"L'hiver en mouvement", p:"Des plans dynamiques dehors, dans le froid, avec un style sport chic.",
-    ws:"Les marques outdoor du shop portées sur les pistes ou dans les rues de la station.", ref:"Da-OlZJhQ0q" },
-  { t:"Les lumières du shop", p:"Les portes qui s'ouvrent, la lumière qui s'allume, l'accueil.",
-    ws:"L'ouverture du matin ou la vitrine allumée le soir, pour donner envie de passer.", ref:"DghLDWPh8-4" },
-  { t:"L'humour de l'équipe", p:"Un sketch court sur l'accueil, qui fait sourire et qu'on partage.",
-    ws:"« Promis, on vous accueille avec le sourire dès 10h » : vos réels avec l'équipe sont déjà vos meilleurs.", ref:"DfFqm_2IQnR" },
-  { t:"Le save the date", p:"Une annonce d'événement courte et élégante.",
-    ws:"Soirée au shop, partenariat avec un commerce de la station, dernier jour de la saison…", ref:"Dfw7nbWAME4" }
+  { p:"Montage de vidéos superposées, avec plusieurs couleurs différentes à mettre en valeur.", ref:"DewyApsi1-N" },
+  { p:"Idée de vidéo pour présenter une collection.", ref:"DezX9d0iHOK" },
+  { p:"Exemple de vidéo pour présenter une collection.", ref:"De1PeUWiLg4" },
+  { p:"Une vidéo avec en texte « Les favoris de la saison ».", ref:"DfSbM_tCy6p" },
+  { p:"Texte sur la vidéo « 5 outfits », avec la marque du pull.", ref:"De9619ni7Ba" },
+  { p:"Vidéo avec tous les sacs dans la main.", ref:"Df5BikHCB0y" },
+  { p:"Exemple de vidéo avec un style vestimentaire qui change.", ref:"DgKK_FbCKZn" },
+  { p:"Exemple de vidéo avec une valise, pour mettre en avant plusieurs pièces.", ref:"DSQFpf8gott" },
+  { p:"Trend avec transition.", ref:"DeO_hnHEd8r" },
+  { p:"Exemple de vidéo.", ref:"Da-OlZJhQ0q" },
+  { p:"Présentation du lieu.", ref:"DghLDWPh8-4" },
+  { p:"Vidéo pour annoncer une nouvelle collection.", ref:"Dfw7nbWAME4" }
 ];
 
 /* ========================================================= */
@@ -334,8 +320,7 @@ $("#chips").innerHTML=MOOD.map(m=>`<button type="button" class="chip" aria-press
 $$(".chip").forEach(c=>c.addEventListener("click",()=>{ const m=c.textContent; mood.has(m)?mood.delete(m):mood.add(m); c.setAttribute("aria-pressed",mood.has(m)); }));
 
 const liked=new Set();
-$("#ideaList").innerHTML=IDEES.map((d,i)=>`<div class="idea" data-i="${i}"><span class="tag">Exemple ${String(i+1).padStart(2,"0")}</span><h3>${esc(d.t)}</h3><p>${esc(d.p)}</p>
-  <div class="ws-i"><b>Pour le White Shop</b>${esc(d.ws)}</div>
+$("#ideaList").innerHTML=IDEES.map((d,i)=>`<div class="idea" data-i="${i}"><h3>Exemple ${i+1}</h3><p>${esc(d.p)}</p>
   <a class="see" href="https://www.instagram.com/reel/${d.ref}/" target="_blank" rel="noopener">Voir l'exemple sur Instagram ↗</a>
   <button type="button" class="pick" aria-pressed="false"><i></i>Cette idée me plaît</button></div>`).join("");
 $$(".idea .pick").forEach(b=>b.addEventListener("click",()=>{ const c=b.closest(".idea"), i=+c.dataset.i;
@@ -354,7 +339,7 @@ $("#form").addEventListener("submit",async e=>{
   btn.disabled=true; btn.textContent="Envoi…"; $("#fErr").textContent="";
   const fields={ _subject:`✅ Devis ${DEVIS.numero} validé · White Shop · ${O.titre}`, _template:"table", _captcha:"false",
     "Devis":DEVIS.numero, "Formule":`${O.titre} (${O.pour})`, "Montant":`${eur(ht)} HT · ${eur(ht*(1+TVA))} TTC`,
-    "Moodboard":[...mood].join(", ")||"—", "Idées de réels cochées":[...liked].sort((x,y)=>x-y).map(i=>`${i+1}. ${IDEES[i].t}`).join(" · ")||"—", "Nom":$("#fNom").value, "Contact":$("#fCon").value, "Message":$("#fMsg").value||"—", "Bon pour accord":"Oui" };
+    "Moodboard":[...mood].join(", ")||"—", "Idées de réels cochées":[...liked].sort((x,y)=>x-y).map(i=>`Exemple ${i+1}`).join(" · ")||"—", "Nom":$("#fNom").value, "Contact":$("#fCon").value, "Message":$("#fMsg").value||"—", "Bon pour accord":"Oui" };
   try{ await send(fields);
     $("#formBody").innerHTML=`<p class="done">Merci ${esc($("#fNom").value.split(" ")[0])} !<br><em style="color:var(--accent2)">Je vous recontacte très vite pour le moodboard et la date du shooting.</em></p><p style="font:italic 600 28px var(--june);margin-top:18px">June</p>`;
   }catch(err){ $("#fErr").textContent="L'envoi n'a pas fonctionné"+(err&&err.message?" : "+err.message:". Réessayez ou écrivez-moi sur Instagram."); btn.disabled=false; btn.textContent="Réessayer"; }
