@@ -13,30 +13,44 @@
   "logo": "devis/logos/logo-igloo.png",
   "logo_rond": true,
   "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
-  "intro_formules": "Je m'occupe de tout votre Instagram : je crée les photos et les réels, j'écris et je publie, et je réponds à votre communauté. Les prix sont par mois.",
+  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. Environ 3 publications par semaine en fonction de la programmation du club, des stories, des réponses à votre communauté et à vos avis Google, et les shootings dont on a besoin. Le prix est par mois.",
   "option_par_defaut": 1,
   "options": [
     {
-      "titre": "Je m'occupe de tout",
-      "bouton": "Je m'occupe de tout",
-      "pour": "12 posts + stories par mois · c'est moi qui publie",
+      "titre": "Accompagnement mensuel",
+      "pour": "12 posts par mois · stories · réponses à votre communauté · c'est moi qui publie",
       "resume": "Prix par mois",
       "lignes": [
-        {
-          "d": "Gestion de votre Instagram",
-          "s": "Je crée, j'écris et je publie vos posts et vos stories · 2 venues par mois au club · réels de 30 s maximum · je réponds aux commentaires et aux messages",
-          "q": "12 posts + stories",
-          "p": 1050
-        },
         {
           "d": "Calendrier de publication",
           "s": "À vous envoyer si vous le souhaitez",
           "inclus": true
         },
         {
+          "d": "Shooting et prise de vue",
+          "s": "Photo et vidéo au club, en soirée et en coulisses · retouche incluse",
+          "p": 300
+        },
+        {
+          "d": "Création de contenu",
+          "s": "Pour augmenter la présence et la visibilité du club : réels de 30 s maximum, photos, carrousels et annonces des soirées · montage et retouche inclus",
+          "q": "12 posts par mois",
+          "p": 550
+        },
+        {
+          "d": "Présence et gestion des réseaux",
+          "s": "Stories, repartages, réponses aux commentaires et aux messages, publication et légendes",
+          "p": 200
+        },
+        {
           "d": "Réponses aux avis Google",
           "s": "Je réponds à tous vos avis (jusqu'à 30 par mois), positifs et négatifs, avec le ton du club · je vous préviens si un avis est délicat",
           "p": 100
+        },
+        {
+          "d": "Point du mois",
+          "s": "Ce qui a marché, ce qu'on ajuste le mois suivant",
+          "inclus": true
         },
         {
           "d": "Vidéo de présentation",
