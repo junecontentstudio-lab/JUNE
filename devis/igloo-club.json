@@ -13,35 +13,9 @@
   "logo": "devis/logos/logo-igloo.png",
   "logo_rond": true,
   "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
-  "intro_formules": "Deux façons de travailler ensemble. Avec la première, je viens faire les photos et les réels, et c'est vous qui publiez. Avec la seconde, je m'occupe de tout votre Instagram. Les prix sont par mois.",
-  "option_par_defaut": 2,
+  "intro_formules": "Je m'occupe de tout votre Instagram : je crée les photos et les réels, j'écris et je publie, et je réponds à votre communauté. Les prix sont par mois.",
+  "option_par_defaut": 1,
   "options": [
-    {
-      "titre": "Je crée, vous publiez",
-      "bouton": "Je crée, vous publiez",
-      "pour": "35 photos + 8 réels par mois · c'est vous qui publiez",
-      "resume": "Prix par mois",
-      "lignes": [
-        {
-          "d": "Contenu du mois, rythme régulier",
-          "s": "1 venue d'une demi-journée par mois au club · photos retouchées et réels montés, de 30 s maximum · de quoi publier 3 à 4 fois par semaine",
-          "q": "35 photos + 8 réels",
-          "p": 800
-        },
-        {
-          "d": "Réponses aux avis Google",
-          "s": "Je réponds à tous vos avis (jusqu'à 30 par mois), positifs et négatifs, avec le ton du club · je vous préviens si un avis est délicat",
-          "p": 100
-        },
-        {
-          "d": "Vidéo de présentation",
-          "s": "Une vidéo qui présente l'Igloo, pour le média @callmealpedhuez",
-          "q": "1 vidéo",
-          "p": 120,
-          "offert": true
-        }
-      ]
-    },
     {
       "titre": "Je m'occupe de tout",
       "bouton": "Je m'occupe de tout",
