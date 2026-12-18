@@ -1,7 +1,7 @@
 {
   "slug": "igloo-club",
   "numero": "JCS-2026-002",
-  "date": "15/12/2026",
+  "date": "18/12/2026",
   "route": "/devis-igloo-club",
   "client": {
     "nom": "Igloo Club",
@@ -13,12 +13,12 @@
   "logo": "devis/logos/logo-igloo.png",
   "logo_rond": true,
   "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
-  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. Environ 3 publications par semaine en fonction de la programmation du club, des stories, des réponses à votre communauté et à vos avis Google, et les shootings dont on a besoin. Le prix est par mois.",
+  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. Environ 3 publications par semaine en fonction de la programmation du club, une présence régulière sur vos réseaux, et les shootings dont on a besoin. Le prix est par mois.",
   "option_par_defaut": 1,
   "options": [
     {
       "titre": "Accompagnement mensuel",
-      "pour": "12 posts par mois · stories · réponses à votre communauté · c'est moi qui publie",
+      "pour": "12 posts par mois · présence régulière · c'est moi qui publie",
       "resume": "Prix par mois",
       "lignes": [
         {
@@ -35,17 +35,12 @@
           "d": "Création de contenu",
           "s": "Pour augmenter la présence et la visibilité du club : réels de 30 s maximum, photos, carrousels et annonces des soirées · montage et retouche inclus",
           "q": "12 posts par mois",
-          "p": 550
+          "p": 520
         },
         {
-          "d": "Présence et gestion des réseaux",
+          "d": "Présence régulière et gestion des réseaux",
           "s": "Stories, repartages, réponses aux commentaires et aux messages, publication et légendes",
-          "p": 200
-        },
-        {
-          "d": "Réponses aux avis Google",
-          "s": "Je réponds à tous vos avis (jusqu'à 30 par mois), positifs et négatifs, avec le ton du club · je vous préviens si un avis est délicat",
-          "p": 100
+          "p": 170
         },
         {
           "d": "Point du mois",
@@ -62,7 +57,7 @@
       ]
     }
   ],
-  "conditions": "Prix par mois, pour la saison du 15 décembre 2026 au 15 avril 2027. Si vous prenez toute la saison, les réponses aux avis Google vous sont offertes. Chaque mois : 30 % en début de mois, le solde en fin de mois. Livraison dans un dossier partagé · droits d'utilisation sur vos réseaux sociaux et votre site.",
+  "conditions": "Prix par mois, pour la saison du 27 décembre 2026 au 27 mars 2027 (3 mois). Chaque mois : 30 % en début de mois, le solde en fin de mois. Livraison dans un dossier partagé · droits d'utilisation sur vos réseaux sociaux et votre site.",
   "moodboard": [],
   "idees": [],
   "validation": "Vous avez choisi votre formule ? Validez-la ici, je vous recontacte pour lancer la saison ensemble.",
