@@ -13,12 +13,12 @@
   "logo": "devis/logos/logo-igloo.png",
   "logo_rond": true,
   "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
-  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. Environ 3 publications par semaine en fonction de la programmation du club, une présence régulière sur vos réseaux, et les shootings dont on a besoin. Le prix est par mois.",
+  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. 2 à 3 publications par semaine en fonction de la programmation du club, une présence régulière sur vos réseaux, et les shootings dont on a besoin. Le prix est par mois.",
   "option_par_defaut": 1,
   "options": [
     {
       "titre": "Accompagnement mensuel",
-      "pour": "12 posts par mois · présence régulière · c'est moi qui publie",
+      "pour": "2 à 3 publications par semaine · présence régulière · c'est moi qui publie",
       "resume": "Prix par mois",
       "lignes": [
         {
@@ -34,7 +34,7 @@
         {
           "d": "Création de contenu",
           "s": "Pour augmenter la présence et la visibilité du club : réels de 30 s maximum, photos, carrousels et annonces des soirées · montage et retouche inclus",
-          "q": "12 posts par mois",
+          "q": "2 à 3 publications par semaine",
           "p": 520
         },
         {
