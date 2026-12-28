@@ -13,7 +13,7 @@
   "logo": "devis/logos/logo-igloo.png",
   "logo_rond": true,
   "sous_titre": "Gérer et faire vivre l'Instagram de l'Igloo toute la saison, en photos, en réels et en visuels de soirées, pour une image qui donne envie de venir.",
-  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. 2 à 3 publications par semaine en fonction de la programmation du club, une présence régulière sur vos réseaux, et les shootings dont on a besoin. Le prix est par mois.",
+  "intro_formules": "Tout est compris dans une seule formule : je m'occupe de votre Instagram toute la saison. 2 à 3 publications par semaine en fonction de la programmation du club, une présence régulière sur vos réseaux, et ma présence au club 1 à 2 fois par mois pour la prise de contenu. Le prix est par mois.",
   "option_par_defaut": 1,
   "options": [
     {
@@ -28,8 +28,9 @@
         },
         {
           "d": "Shooting et prise de vue",
-          "s": "Photo et vidéo au club, en soirée et en coulisses · retouche incluse",
-          "p": 300
+          "s": "Présence au club pour la prise de contenu : photo et vidéo, en soirée et en coulisses · retouche incluse",
+          "p": 300,
+          "q": "1 à 2 fois par mois"
         },
         {
           "d": "Création de contenu",
